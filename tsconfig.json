@@ -1,0 +1,21 @@
+{
+  "$schema": "https://www.schemastore.org/tsconfig",
+  "_version": "26.0.0",
+  "extends": "@tsconfig/node26/tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "./out",
+    "sourceMap": true,
+    "strict": false,
+    "lib": ["es2024", "esnext.collection"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "esnext",
+    "types": ["node", "jest"],
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "moduleDetection": "force"
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "src/template"]
+}
