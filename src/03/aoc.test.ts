@@ -11,7 +11,7 @@ const input = await Input.input(__dirname);
 describe(`Day 03`, () => {
     it('Part 1', async () => {
         const solution = await part1(tinput);
-        expect(solution).toBe(0);
+        expect(solution).toBe(5);
     });
 
     xit('Part 1 (Real Input)', async () => {

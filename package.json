@@ -4,13 +4,12 @@
   "main": "index.js",
   "type": "module",
   "devDependencies": {
-    "@babel/preset-typescript": "^7.0.0",
     "@tsconfig/node26": "^26.0.0",
     "@types/jest": "^29.5.0",
+    "@types/three": "^0.187.0",
     "copyfiles": "^2.0.0",
-    "jest": "^29.0.0",
+    "jest": "^30.0.0",
     "jest-junit": "^17.0.0",
-    "ts-jest": "^29.0.0",
     "typescript": "^6.0.0"
   },
   "scripts": {
@@ -27,5 +26,11 @@
     "suiteNameTemplate": "{filepath}",
     "classNameTemplate": "{classname}",
     "titleTemplate": "{title}"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true
+  },
+  "dependencies": {
+    "three": "^0.187.0"
   }
 }
