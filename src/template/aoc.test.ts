@@ -1,5 +1,5 @@
-import { part1, part2 } from './aoc';
-import * as Input from '../common/input';
+import { part1, part2 } from './aoc.js';
+import * as Input from '../common/input.js';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
 
