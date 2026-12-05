@@ -8,6 +8,7 @@ https://adventofcode.com/2026
 
 # Day 03
 Decided to just import THREE. It's kinda silly to be copying it.
+Day 2 performance is fairly horrible.
 
 # Setup
 

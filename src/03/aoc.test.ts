@@ -20,9 +20,9 @@ describe(`Day 03`, () => {
         console.log(solution);
     });
 
-    xit('Part 2', async () => {
-        const solution = await part2(tinput);
-        expect(solution).toBe(0);
+    it('Part 2', async () => {
+        const solution = await part2(tinput2);
+        expect(solution).toBe(6);
     });
 
     xit('Part 2 (Real Input)', async () => {
