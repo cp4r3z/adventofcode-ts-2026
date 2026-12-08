@@ -8,7 +8,10 @@ https://adventofcode.com/2026
 
 # Day 03
 Decided to just import THREE. It's kinda silly to be copying it.
-Day 2 performance is fairly horrible.
+Part 2 performance is fairly horrible.
+
+# Day 05
+Part 2 performance is fairly horrible. 30s. Recursive DFS will overflow the stack, so we needed iterative approach. Kept both.
 
 # Setup
 

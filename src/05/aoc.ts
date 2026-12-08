@@ -1,5 +1,5 @@
-import * as v8 from 'v8';
-v8.setFlagsFromString('--stack-size=2048');
+// import * as v8 from 'v8';
+// v8.setFlagsFromString('--stack-size=2048');
 
 interface IButton {
     id: string;
@@ -117,26 +117,16 @@ class Button6 extends Button implements IButton {
 
 // #endregion
 
-function press(m: Microwave, limit3: boolean = true) {
+function press(m: Microwave) {
     //if(m.history.has(m.display)) return;
-    if (m.display === 11) {
-        //      debugger;
-    }
+  
     m.possibilities.add(m.display);
-    if (limit3 && m.presses === 3) return;
+    if (m.presses === 3) return;
 
     m.buttons.forEach(b => {
 
         // have we been here before? If so, return. If not, store history and keep going
-        const hash = m.display + b.id;
-
-        if (hash === '9[oct]') {
-            //         debugger;
-        }
-        if (!limit3 && m.history.includes(hash)) {
-            return;
-        }
-        m.history.push(hash);
+        //const hash = m.display + b.id;
 
         const savedDisplay = m.display;
         m.display = b.press(m.display);
@@ -147,12 +137,12 @@ function press(m: Microwave, limit3: boolean = true) {
         }
 
         m.presses++;
-        m.history_debug.push(hash);
-        console.log(m.history_debug.length, m.history_debug.join(', '), '\n');
-        press(m, limit3);
+        // m.history_debug.push(hash);
+        //console.log(m.history_debug.length, m.history_debug.join(', '), '\n');
+        press(m);
         m.display = savedDisplay;
         m.presses--;
-        m.history_debug.pop();
+        // m.history_debug.pop();
     })
 }
 
@@ -187,43 +177,6 @@ function press2(m: Microwave, limit3: boolean = true) {
             });
         });
     }
-
-    //if(m.history.has(m.display)) return;
-    if (m.display === 11) {
-        //      debugger;
-    }
-    m.possibilities.add(m.display);
-    if (limit3 && m.presses === 3) return;
-
-    m.buttons.forEach(b => {
-
-        // have we been here before? If so, return. If not, store history and keep going
-        const hash = m.display + b.id;
-
-        if (hash === '9[oct]') {
-            //         debugger;
-        }
-        if (!limit3 && m.history.includes(hash)) {
-            return;
-        }
-        m.history.push(hash);
-
-        const savedDisplay = m.display;
-        m.display = b.press(m.display);
-
-        if (m.display.toString().length > 4) {
-            m.display = savedDisplay;
-            return;
-        }
-
-        m.presses++;
-        m.history_debug.push(hash);
-        console.log(m.history_debug.length, m.history_debug.join(', '), '\n');
-        press(m, limit3);
-        m.display = savedDisplay;
-        m.presses--;
-        m.history_debug.pop();
-    })
 }
 
 // This should just be a class
@@ -254,7 +207,6 @@ export const part1 = async (input: string): Promise<number | string> => {
     press(microwave);
 
     const solution = [...microwave.possibilities].reduce((acc, val) => acc + val, 0);
-    const sorted = [...microwave.possibilities].sort((a, b) => a - b);
     return solution;
 };
 
