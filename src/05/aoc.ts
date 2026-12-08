@@ -1,3 +1,6 @@
+import * as v8 from 'v8';
+v8.setFlagsFromString('--stack-size=2048');
+
 interface IButton {
     id: string;
     press: (input: number) => number;
@@ -106,7 +109,7 @@ class Button5 extends Button implements IButton {
 class Button6 extends Button implements IButton {
     press = (input: number): number => {
         let s: string[] = input.toString().split('');
-        if (s.length===1) return 0;
+        if (s.length === 1) return 0;
         s.pop();
         return parseInt(s.join(''));
     }
@@ -114,26 +117,123 @@ class Button6 extends Button implements IButton {
 
 // #endregion
 
-function press(m:Microwave){
+function press(m: Microwave, limit3: boolean = true) {
     //if(m.history.has(m.display)) return;
-    m.history.add(m.display);
-        if (m.presses===3) return;
+    if (m.display === 11) {
+        //      debugger;
+    }
+    m.possibilities.add(m.display);
+    if (limit3 && m.presses === 3) return;
 
-    m.buttons.forEach(b=>{
+    m.buttons.forEach(b => {
+
+        // have we been here before? If so, return. If not, store history and keep going
+        const hash = m.display + b.id;
+
+        if (hash === '9[oct]') {
+            //         debugger;
+        }
+        if (!limit3 && m.history.includes(hash)) {
+            return;
+        }
+        m.history.push(hash);
+
         const savedDisplay = m.display;
         m.display = b.press(m.display);
+
+        if (m.display.toString().length > 4) {
+            m.display = savedDisplay;
+            return;
+        }
+
         m.presses++;
-        press(m);
+        m.history_debug.push(hash);
+        console.log(m.history_debug.length, m.history_debug.join(', '), '\n');
+        press(m, limit3);
         m.display = savedDisplay;
         m.presses--;
+        m.history_debug.pop();
     })
 }
 
-type Microwave ={
+type PressState = {
+    button: IButton;
+    display: number;
+}
+
+function press2(m: Microwave, limit3: boolean = true) {
+
+    const stack: PressState[] = [...m.buttons].map(b => {
+        return {
+            button: b, display: 0
+        };
+    })
+
+    while (stack.length) {
+        const nextState = stack.pop();
+
+        const hash = nextState.display + nextState.button.id;
+        if (m.history.includes(hash)) continue;
+        m.history.push(hash);
+        m.possibilities.add(nextState.display);
+
+        const nextDisplay = nextState.button.press(nextState.display);
+
+        if (nextDisplay.toString().length > 4) continue;
+
+        [...m.buttons].forEach(b => {
+            stack.push({
+                button: b, display: nextDisplay
+            });
+        });
+    }
+
+    //if(m.history.has(m.display)) return;
+    if (m.display === 11) {
+        //      debugger;
+    }
+    m.possibilities.add(m.display);
+    if (limit3 && m.presses === 3) return;
+
+    m.buttons.forEach(b => {
+
+        // have we been here before? If so, return. If not, store history and keep going
+        const hash = m.display + b.id;
+
+        if (hash === '9[oct]') {
+            //         debugger;
+        }
+        if (!limit3 && m.history.includes(hash)) {
+            return;
+        }
+        m.history.push(hash);
+
+        const savedDisplay = m.display;
+        m.display = b.press(m.display);
+
+        if (m.display.toString().length > 4) {
+            m.display = savedDisplay;
+            return;
+        }
+
+        m.presses++;
+        m.history_debug.push(hash);
+        console.log(m.history_debug.length, m.history_debug.join(', '), '\n');
+        press(m, limit3);
+        m.display = savedDisplay;
+        m.presses--;
+        m.history_debug.pop();
+    })
+}
+
+// This should just be a class
+type Microwave = {
     buttons: IButton[];
-    display:number;
-    presses:number;
-    history:Set<number>;
+    display: number;
+    presses: number;
+    possibilities: Set<number>;
+    history: string[]
+    history_debug: string[]
 };
 
 export const part1 = async (input: string): Promise<number | string> => {
@@ -142,21 +242,39 @@ export const part1 = async (input: string): Promise<number | string> => {
         .split(' ')
         .map(ButtonFactory.create);
 
-    const microwave:Microwave = {
+    const microwave: Microwave = {
         buttons,
         display: 0,
         presses: 0,
-        history: new Set<number>()
+        possibilities: new Set<number>(),
+        history: [],
+        history_debug: []
     };
 
     press(microwave);
-   
-    const solution = [...microwave.history].reduce((acc, val) => acc + val, 0);
+
+    const solution = [...microwave.possibilities].reduce((acc, val) => acc + val, 0);
+    const sorted = [...microwave.possibilities].sort((a, b) => a - b);
     return solution;
 };
 
 export const part2 = async (input: string): Promise<number | string> => {
-   // const parsed = parse(input);
-    const solution = 0;
+
+    const buttons = input
+        .split(' ')
+        .map(ButtonFactory.create);
+
+    const microwave: Microwave = {
+        buttons,
+        display: 0,
+        presses: 0,
+        possibilities: new Set<number>(),
+        history: [],
+        history_debug: []
+    };
+
+    press2(microwave);
+
+    const solution = [...microwave.possibilities].reduce((acc, val) => acc + val, 0);
     return solution;
 };
